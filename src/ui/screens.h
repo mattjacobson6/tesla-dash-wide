@@ -17,6 +17,7 @@ struct ScreenCallbacks {
   void (*cap_clear)();       // "Clear" on the capture page
   void (*bright_step)(int which, int delta);  // brightness "-" (-1) / "+" (+1) in settings; which: 0 = day, 1 = night
   void (*batt_toggle)();     // "Battery shown as" tapped in settings
+  void (*pick_long)();       // long-press on the transmitter list: open settings (so they are reachable before pairing)
   void (*opt_toggle)(int which);  // dev build options page: 0 speed unit, 1 distance unit, 2 sign style, 3 flip
 };
 

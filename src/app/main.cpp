@@ -60,6 +60,7 @@ void on_pick(int i) {
 void on_rescan() { ble.start_scan(true); }
 void on_forget() { ble.forget(); go_pick(); }
 void on_close() { ui::diag_show(false); }
+void on_pick_long() { ui::diag_show(true); }  // settings are reachable from the transmitter list too, before anything is paired
 #ifdef HUD_DEV
 void on_demo() { mode = Mode::Demo; ui::picker_show(false); ui::diag_show(false); }
 int diag_page = 0;
@@ -257,9 +258,9 @@ void setup() {
   ui::hud_init();
   if (hal::touch_init()) hal::touch_register_lvgl();
 #ifdef HUD_DEV
-  ui::ScreenCallbacks cb{on_pick, on_demo, on_rescan, on_forget, on_close, on_next, on_cap_open, on_cap_back, on_cap_mark, on_cap_wifi, on_cap_clear, on_bright_step, on_batt_toggle, on_opt_toggle};
+  ui::ScreenCallbacks cb{on_pick, on_demo, on_rescan, on_forget, on_close, on_next, on_cap_open, on_cap_back, on_cap_mark, on_cap_wifi, on_cap_clear, on_bright_step, on_batt_toggle, on_pick_long, on_opt_toggle};
 #else
-  ui::ScreenCallbacks cb{on_pick, nullptr, on_rescan, on_forget, on_close, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, on_bright_step, on_batt_toggle};
+  ui::ScreenCallbacks cb{on_pick, nullptr, on_rescan, on_forget, on_close, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, on_bright_step, on_batt_toggle, on_pick_long};
 #endif
   ui::screens_init(cb);
   refresh_settings_ui();

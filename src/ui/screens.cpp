@@ -53,6 +53,7 @@ lv_obj_t *pill(lv_obj_t *p, int x, int y, int w, int h, const char *s, uint32_t 
   return b;
 }
 
+void ev_pick_long(lv_event_t *) { if (cbs.pick_long) cbs.pick_long(); }
 void ev_row(lv_event_t *e) { if (cbs.pick) cbs.pick((int)(intptr_t)lv_event_get_user_data(e)); }
 void ev_demo(lv_event_t *) { if (cbs.demo) cbs.demo(); }
 void ev_rescan(lv_event_t *) { if (cbs.rescan) cbs.rescan(); }
@@ -114,6 +115,7 @@ void ev_cap_clear(lv_event_t *) { if (cbs.cap_clear) cbs.cap_clear(); }
 void screens_init(const ScreenCallbacks &cb) {
   cbs = cb;
   v_pick = page();
+  lv_obj_add_event_cb(v_pick, ev_pick_long, LV_EVENT_LONG_PRESSED, nullptr);
   txt(v_pick, &lv_font_montserrat_16, FG, "CHOOSE YOUR TRANSMITTER");
   lv_obj_set_pos(lv_obj_get_child(v_pick, -1), 20, 8);
   status_lbl = txt(v_pick, &lv_font_montserrat_12, MUT, "");
