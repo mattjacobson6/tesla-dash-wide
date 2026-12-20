@@ -60,4 +60,4 @@ Each run also writes a `sheet.png` contact sheet of all scenarios.
 
 ## Releases and the web flasher
 
-Pushing a `v*` tag runs [`.github/workflows/release.yml`](../.github/workflows/release.yml): it builds the three images, attaches them to a GitHub release and publishes the site from [`web/`](../web/) to GitHub Pages: a small landing page at `/` and the web flasher at `/flash/`. Enable Pages once under Settings > Pages > Source: GitHub Actions, and allow `v*` tags under Settings > Environments > github-pages. To redeploy the site without a release, run the workflow by hand from `main`.
+Pushing a `v*` tag runs [`.github/workflows/release.yml`](../.github/workflows/release.yml): it builds the three images, attaches them to a GitHub release and publishes the site from [`web/`](../web/) to GitHub Pages: the README rendered as the landing page at `/` (with the docs) and the web flasher at `/flash/`. Enable Pages once under Settings > Pages > Source: GitHub Actions, and allow `v*` tags under Settings > Environments > github-pages. To redeploy the site without a release, run the workflow by hand from `main`.

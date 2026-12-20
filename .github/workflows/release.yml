@@ -57,7 +57,7 @@ jobs:
         with:
           name: firmware
           path: release
-      - run: python tools/make_site.py site "$(git describe --tags --always)"
+      - run: pip install markdown && python tools/make_site.py site "$(git describe --tags --always)"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
