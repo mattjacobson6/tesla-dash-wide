@@ -1,0 +1,3 @@
+Montserrat-Medium.ttf is the Montserrat typeface (c) The Montserrat Project Authors, licensed under the SIL Open
+Font License 1.1 (https://openfontlicense.org). Copied from the LVGL source tree, where it is used to generate
+LVGL's built-in Montserrat fonts. Used here to generate the large numeric fonts in src/fonts/.

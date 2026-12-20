@@ -1,0 +1,11 @@
+.pio/
+.venv*/
+*.pyc
+gen/
+__pycache__/
+tools/zig-dl/
+tools/render/obj/
+tools/render/out/
+tools/render/render-*.exe
+*.pdb
+release/
