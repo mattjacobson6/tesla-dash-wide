@@ -1,5 +1,6 @@
 # Builds every firmware variant. On a version tag (v*) it attaches the merged .bin files to a GitHub release and
-# publishes the web flasher to GitHub Pages (enable it once: Settings > Pages > Source: GitHub Actions).
+# publishes the web flasher (/flash/) to GitHub Pages (enable it once: Settings > Pages > Source: GitHub Actions, and allow
+# v* tags in Settings > Environments > github-pages). Run it by hand from main to redeploy the site without a release.
 name: release
 
 on:
@@ -39,7 +40,8 @@ jobs:
 
   pages:
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    # tags, or a manual run from main (the github-pages environment allows main and v* tags)
+    if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -49,11 +51,13 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           name: firmware
           path: release
-      - run: python tools/make_site.py site "$GITHUB_REF_NAME"
+      - run: python tools/make_site.py site "$(git describe --tags --always)"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

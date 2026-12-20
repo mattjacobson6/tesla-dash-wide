@@ -49,11 +49,11 @@ Only things you change often are settings on the device: **brightness** and **ho
 
 | Part | Notes |
 |------|-------|
-| LilyGO T-Display-S3-Long | ESP32-S3R8, 16 MB flash, 8 MB PSRAM, AXS15231B QSPI panel, **CST3530 touch revision** |
+| [LilyGO T-Display-S3-Long](https://link.amazon/B0cwkM2sB) (affiliate link) | ESP32-S3R8, 16 MB flash, 8 MB PSRAM, AXS15231B QSPI panel, **CST3530 touch revision** |
 | ScreenMate BLE transmitter | OBD2 plug, powers up and down with the car |
 | 5 V supply | Mine runs from an OBD2-to-USB adapter, so the HUD turns off with the car |
 
-**1. Flash the display.** Open the **[web flasher](https://mattjacobson6.github.io/tesla-dash-wide/)** in desktop Chrome or Edge, plug the display into your computer with a USB data cable, pick **US** or **Euro**, click **Install** and choose the port. If the board isn't listed, hold its **BOOT** button while plugging it in.
+**1. Flash the display.** Open the **[web flasher](https://mattjacobson6.github.io/tesla-dash-wide/flash/)** in desktop Chrome or Edge, plug the display into your computer with a USB data cable, pick **US** or **Euro**, click **Install** and choose the port. If the board isn't listed, hold its **BOOT** button while plugging it in.
 
 **2. Pair.** Plug the ScreenMate transmitter into the car's OBD2 port. On first boot the HUD lists nearby transmitters: tap yours.
 
@@ -62,6 +62,10 @@ Only things you change often are settings on the device: **brightness** and **ho
 Prefer a different flasher? Download `tesla-dash-wide-us.bin` or `tesla-dash-wide-eu.bin` from the [latest release](https://github.com/mattjacobson6/tesla-dash-wide/releases/latest) and flash that one file at offset `0x0`: either at [web.esphome.io](https://web.esphome.io) (Connect, Install, choose the file) or with `esptool.py --chip esp32s3 write_flash 0x0 tesla-dash-wide-us.bin`.
 
 Want to build it yourself, or change units, sign style or orientation? See the [advanced guide](docs/advanced.md).
+
+## 3D-printed holder
+
+*Coming soon.* A printable dash holder that fits the **PC Shell** version of the LilyGO T-Display-S3-Long, sitting low so it doesn't cover the air vents. Photos and print files will be added here.
 
 ## How it works
 
@@ -78,9 +82,7 @@ Tesla CAN bus ──► ScreenMate BLE transmitter (OBD2) ──BLE notify (FF02
 
 - The hands-on-wheel nag bits and the cruise "SET" state are inferred, not confirmed on every car and firmware.
 - The car's day/night flag drives dimming. It is a binary flag, not an ambient-light reading.
-- Battery percent can read one point off the car's own display.
-- The charge limit is not decoded.
-- A temperature readout (and a °C/°F option) is not implemented; no temperature signal is decoded yet.
+- Battery percent can read one point off the car's own display (due to rounding).
 - Tested on one car (HW4, FSD). Other models and hardware revisions may differ.
 
 ## Advanced

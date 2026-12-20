@@ -3,42 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tesla-dash-wide: flash your display</title>
-<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<title>tesla-dash-wide</title>
 <style>
   body{font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:2rem auto;padding:0 1rem;color:#222}
-  h1{margin-bottom:.2rem} .card{border:1px solid #ddd;border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}
-  small,.muted{color:#666} code{background:#f3f3f3;padding:.1em .35em;border-radius:4px}
+  a.btn{display:inline-block;margin:.3rem .5rem .3rem 0;padding:.6rem 1.1rem;border:1px solid #ccc;border-radius:8px;text-decoration:none}
 </style>
 </head>
 <body>
 <h1>tesla-dash-wide</h1>
-<p>Flash the HUD firmware to a LilyGO T-Display-S3-Long straight from the browser. Use desktop <b>Chrome or Edge</b>, and a USB cable that carries data.</p>
-
-<div class="card">
-  <h3>US build</h3>
-  <p class="muted">mph, miles, US speed-limit sign.</p>
-  <esp-web-install-button manifest="manifest-us.json"></esp-web-install-button>
-</div>
-<div class="card">
-  <h3>Euro build</h3>
-  <p class="muted">km/h, km, European round speed-limit sign.</p>
-  <esp-web-install-button manifest="manifest-eu.json"></esp-web-install-button>
-</div>
-<div class="card">
-  <h3>Dev build</h3>
-  <p class="muted">Diagnostics pages, demo drive, and an OPTIONS page to switch units, sign style and orientation on the device.</p>
-  <esp-web-install-button manifest="manifest-dev.json"></esp-web-install-button>
-</div>
-
-<h3>Trouble connecting?</h3>
-<ul>
-  <li>If the board isn't listed, hold the <b>BOOT</b> button while plugging it in, then pick the port again.</li>
-  <li>Prefer another flasher? Download <code>tesla-dash-wide-us.bin</code> (or <code>-eu</code>, <code>-dev</code>) from the
-  <a href="https://github.com/mattjacobson6/tesla-dash-wide/releases/latest">latest release</a> and flash that one file at offset <code>0x0</code>,
-  for example with <a href="https://web.esphome.io">web.esphome.io</a> (Connect, then Install, then choose the file) or
-  <code>esptool.py --chip esp32s3 write_flash 0x0 tesla-dash-wide-us.bin</code>.</li>
-</ul>
-<p><small>Source and docs: <a href="https://github.com/mattjacobson6/tesla-dash-wide">GitHub</a>.</small></p>
+<p>A wide, lightweight Tesla HUD for the LilyGO T-Display-S3-Long, fed by a ScreenMate BLE transmitter.</p>
+<p><a class="btn" href="flash/">Flash your display</a> <a class="btn" href="https://github.com/mattjacobson6/tesla-dash-wide">Project and docs on GitHub</a></p>
 </body>
 </html>
