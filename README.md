@@ -91,4 +91,5 @@ Tesla CAN bus ──► ScreenMate BLE transmitter (OBD2) ──BLE notify (FF02
 
 - [ScreenMate HUD](https://github.com/babahanoglu/tesla-mini-hud) is the inspiration, and its protocol notes were the starting point for the FF02 field mappings. This firmware, UI and layout are written from scratch and contain none of its code. Please see that project for its own licence terms.
 - [LVGL](https://lvgl.io) (MIT), [NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino) (Apache-2.0), [Arduino_GFX](https://github.com/moononournation/Arduino_GFX) (display driver), Roboto Mono and Montserrat (SIL OFL, see `assets/fonts`).
+- **Built with Claude.** This capability was developed with Claude (Anthropic's AI assistant) through Claude Code, with me guiding the design and manually testing every build on the hardware and in the car.
 - This project is released under the [MIT licence](LICENSE).
